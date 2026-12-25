@@ -1,0 +1,122 @@
+{
+  "dataset": "Synthetic telecom customers generated in code (seed=42); not real customer data.",
+  "customers": 5000,
+  "churned": 1532,
+  "overall_churn_rate": 0.3064,
+  "churn_by_contract": [
+    {
+      "contract_type": "Month-to-month",
+      "customers": 2794,
+      "churned": 1266,
+      "churn_rate": 0.4531
+    },
+    {
+      "contract_type": "One year",
+      "customers": 1222,
+      "churned": 195,
+      "churn_rate": 0.1596
+    },
+    {
+      "contract_type": "Two year",
+      "customers": 984,
+      "churned": 71,
+      "churn_rate": 0.0722
+    }
+  ],
+  "churn_by_internet_service": [
+    {
+      "internet_service": "Fiber optic",
+      "customers": 2292,
+      "churned": 886,
+      "churn_rate": 0.3866
+    },
+    {
+      "internet_service": "DSL",
+      "customers": 1738,
+      "churned": 446,
+      "churn_rate": 0.2566
+    },
+    {
+      "internet_service": "No internet",
+      "customers": 970,
+      "churned": 200,
+      "churn_rate": 0.2062
+    }
+  ],
+  "churn_by_payment_method": [
+    {
+      "payment_method": "Electronic check",
+      "customers": 1735,
+      "churned": 541,
+      "churn_rate": 0.3118
+    },
+    {
+      "payment_method": "Mailed check",
+      "customers": 734,
+      "churned": 228,
+      "churn_rate": 0.3106
+    },
+    {
+      "payment_method": "Credit card",
+      "customers": 1247,
+      "churned": 385,
+      "churn_rate": 0.3087
+    },
+    {
+      "payment_method": "Bank transfer",
+      "customers": 1284,
+      "churned": 378,
+      "churn_rate": 0.2944
+    }
+  ],
+  "models": {
+    "logistic_regression": {
+      "accuracy": 0.708,
+      "precision": 0.5164,
+      "recall": 0.7389,
+      "f1": 0.6079,
+      "roc_auc": 0.7949,
+      "confusion_matrix": {
+        "tn": 602,
+        "fp": 265,
+        "fn": 100,
+        "tp": 283
+      }
+    },
+    "random_forest": {
+      "accuracy": 0.72,
+      "precision": 0.5632,
+      "recall": 0.3838,
+      "f1": 0.4565,
+      "roc_auc": 0.7365,
+      "confusion_matrix": {
+        "tn": 753,
+        "fp": 114,
+        "fn": 236,
+        "tp": 147
+      }
+    },
+    "train_size": 3750,
+    "test_size": 1250
+  },
+  "top_feature_importances": {
+    "num__monthly_charges": 0.182,
+    "num__total_charges": 0.1816,
+    "num__tenure_months": 0.1755,
+    "cat__contract_type_Month-to-month": 0.0794,
+    "num__support_calls": 0.0738,
+    "num__late_payments": 0.0633,
+    "cat__contract_type_Two year": 0.0301,
+    "num__paperless_billing": 0.0273,
+    "cat__contract_type_One year": 0.0236,
+    "num__senior_citizen": 0.021
+  },
+  "charts": [
+    "churn_by_contract.png",
+    "churn_by_tenure_band.png",
+    "churn_by_internet_service.png",
+    "monthly_charges_by_churn.png",
+    "model_comparison.png",
+    "feature_importance.png"
+  ]
+}
